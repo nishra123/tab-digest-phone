@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <title>Tab Digest</title>
   <meta name="description" content="Share your phone's tabs with Tabby and see them sorted: jobs, shopping, news, sports, movies, games and more." />
@@ -44,6 +44,7 @@
   <header class="top">
     <div class="brand"><span id="brandCat" class="brand-cat"></span><span>Tab Digest</span></div>
     <div class="top-actions">
+      <button id="aiBtn" class="icon-btn ai-btn" aria-label="Tabby AI"></button>
       <button id="privacyBtn" class="icon-btn" aria-label="Privacy and lock"></button>
       <button id="installBtn" class="pill install-pill" hidden></button>
     </div>
@@ -57,6 +58,7 @@
 
     <div id="sortView">
       <div id="hero"></div>
+      <section id="aiCard" class="ai-card" hidden aria-live="polite"></section>
       <nav id="chips" class="chips" aria-label="Topics"></nav>
       <div id="lists"></div>
       <footer id="foot" class="foot" hidden>
@@ -175,6 +177,20 @@
       </div>
       <a class="link-btn center" href="privacy.html">Read the full privacy policy</a>
       <button class="link-btn danger center" type="button" id="eraseAll">Erase everything on this phone</button>
+      <button class="btn ghost wide" value="close">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="aiSheet" class="sheet" aria-labelledby="aiTitle">
+    <form method="dialog" class="sheet-body" id="aiForm">
+      <div class="sheet-grip"></div>
+      <div class="ai-head"><span id="aiCat" class="ai-cat"></span><div><h2 id="aiTitle">Tabby AI</h2><p class="hint">Free AI that runs on this device. Smarter sorting, and a quick summary of what your tabs are about.</p></div></div>
+      <ul class="facts">
+        <li><b>Private.</b> The AI runs on your own phone or computer. Your tabs are never sent anywhere.</li>
+        <li><b>Free, no account.</b> Download it once; after that it works even offline.</li>
+      </ul>
+      <div id="aiBody"></div>
+      <p id="aiMsg" class="lock-msg" role="alert"></p>
       <button class="btn ghost wide" value="close">Close</button>
     </form>
   </dialog>

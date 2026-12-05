@@ -1,7 +1,8 @@
 // Offline support, and the receiving end of the Android share menu.
+// Tabby AI's model files live in the browser's "webllm/…" caches: never delete those here.
 // Shares arrive as a POST to ./share (any number of tabs, no address-length limit). The worker
 // keeps them in a local "inbox" cache and sends the app to ./?shared=1, which picks them up.
-const CACHE = "tab-digest-web-v7";
+const CACHE = "tab-digest-web-v8";
 const INBOX = "tab-digest-share-inbox";
 const FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png", "icons/apple-touch-icon.png"];
 
@@ -9,7 +10,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== INBOX).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== INBOX && !k.startsWith("webllm")).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 async function receiveShare(request) {
@@ -30,6 +31,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   if (e.request.method === "POST" && url.pathname.endsWith("/share")) { e.respondWith(receiveShare(e.request)); return; }
   if (e.request.method !== "GET") return;
+  if (url.pathname.includes("/ai-libs/")) return; // the AI engine keeps its own copy (Tabby AI's "webllm/…" caches)
   // Network first, cached copy when offline. Any query string gets the cached page.
   e.respondWith(
     fetch(e.request).then((res) => {

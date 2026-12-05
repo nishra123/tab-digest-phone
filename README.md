@@ -35,7 +35,8 @@ Tabby is a small orange cat who keeps your tabs in order. The three stripes on T
 </p>
 
 - **Share all your tabs at once.** On Android, select your tabs in Chrome or Edge and tap **Share → Tab Digest**. It handles 100+ tabs in one go. On iPhone, copy a Safari tab group's links and paste them in.
-- **Sorted into 20 topics, without AI.** Jobs, shopping, news, sports, movies & TV, music, games, tech, money, travel, food, health, learning, cars & bikes, fashion, home and more. Searches are read too: "csk vs rcb" goes to Sports, "gta 6 release date" to Games, "arijit singh new song" to Music.
+- **Sorted into 20 topics, even without AI.** Jobs, shopping, news, sports, movies & TV, music, games, tech, money, travel, food, health, learning, cars & bikes, fashion, home and more. Searches are read too: "csk vs rcb" goes to Sports, "gta 6 release date" to Games, "arijit singh new song" to Music.
+- **Tabby AI, free and on your phone (optional).** Tap ✨ and Tabby suggests the right AI model for your device, downloads it once with your OK, and then sorts the tabs the rules aren't sure about and sums up what you're up to ("Hunting for data analyst roles in Bangalore"). It runs on the phone's own graphics chip, so your tabs never leave it. See [Tabby AI](#tabby-ai-free-ai-on-your-device).
 - **Clear titles, even from a bare link.** Job pages become "Job at Acme Robotics", searches show what you searched for, and checkouts become "Finish your checkout on amazon.in".
 - **Tick it done, or undo.** ✓ removes a tab from your list. Changed your mind? Tap **Undo**.
 - **Saved tabs, with dates.** Every tab you add stays in **Saved**, grouped by day ("Today", "Yesterday", "Wednesday, 2 Dec"), even after you close it in your browser. You can search it, filter it by topic, or put a tab back. Back it up to a file or move it to a new phone.
@@ -58,7 +59,7 @@ Tab Digest reads every open tab and puts everything important on one page:
 - **For every tab:** why you opened it (including the link you clicked to open it), the key facts, the top findings and the links worth following.
 - **Clean up safely:** duplicates and safe-to-close tabs in one click. Closed tabs keep their notes in the **Archive**.
 - **Your phone's tabs too:** if you're signed in to Chrome or Edge on your phone, the Overview can list those tabs as well.
-- **Optional AI notes:** free on your own computer (Chrome's built-in AI, or Ollama), or with Claude using your own API key.
+- **AI notes, free and private:** Tabby AI runs right in your browser (one download, no key, no account). Or use Chrome's built-in AI, Ollama, or Claude with your own API key.
 
 <p align="center">
   <img src="docs/screens/desktop-all-tabs.png" width="820" alt="All tabs grouped by topic" />
@@ -76,6 +77,22 @@ Download it from the [latest release](https://github.com/nishra123/tab-digest-ph
 
 Shortcut: **Alt+Shift+D** opens Tab Digest.
 
+## Tabby AI: free AI on your device
+
+Tabby AI is optional. When you turn it on, Tab Digest checks your phone or computer (graphics chip, memory, free space) and suggests a model that fits:
+
+| Model | Download | Best for |
+|---|---|---|
+| Tabby AI | 870 MB | Most phones and computers. Sorts about 9 in 10 tabs right in our tests and writes good summaries |
+| Tabby AI Plus | 1.7 GB | Computers with a good graphics card. Best quality |
+| Tabby AI Mini | 280 MB | Smaller devices. Only helps with tabs Tabby can't place at all |
+
+The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on your device's graphics chip through WebGPU (Chrome or Edge on Android, Windows, Mac and ChromeOS; Safari 26; Firefox on Windows). Your tabs and pages are never uploaded. Under the hood: [WebLLM](https://github.com/mlc-ai/web-llm) running Qwen2.5 Instruct models (Apache 2.0).
+
+- **Smarter sorting:** the built-in rules handle the obvious cases (a job page, a shop, a known site), and the AI decides the rest, such as a movie review on a blog or a game guide on a site it doesn't know. Tabs moved by the AI show a small ✨.
+- **Summaries:** on the phone, a short line about each thing you're up to, written from your tab titles. In the extension, full notes for every page: why you opened it, a summary and the key facts.
+- **Speed:** depends on the graphics chip. On an older laptop with built-in Intel graphics, sorting took about 4 seconds per tab and full page notes about a minute each; newer graphics chips are faster. It works in the background while you carry on.
+
 ## Android app (Google Play)
 
 The Android app is the phone app packaged for Google Play as a Trusted Web Activity: it opens full screen, appears in the share menu, and updates whenever the web app does. Package name `io.github.nishra123.tabdigest`. Coming to Google Play soon; until then, a test build (`tab-digest-<version>-android.apk`) is in the [latest release](https://github.com/nishra123/tab-digest-phone/releases/latest).
@@ -85,6 +102,7 @@ The Android app is the phone app packaged for Google Play as a Trusted Web Activ
 - No account, no servers, no tracking. Your tabs are processed on your own device.
 - The phone app only runs its own code (strict Content Security Policy), only accepts normal web links, and doesn't tell the sites you open where you came from.
 - With the lock on, saved tabs are stored encrypted with AES-256. The key comes from your passcode (PBKDF2, 600,000 rounds) or from your fingerprint through your phone's passkey hardware.
+- Tabby AI runs on your own device. Turning it on downloads the model from Hugging Face; nothing of yours is uploaded.
 - The extension sends page text to an AI service only if you choose Claude and click **Summarize with AI**.
 
 ## What's in this repository
@@ -95,6 +113,7 @@ This repository is the published Tab Digest phone app, served by GitHub Pages at
 |---|---|
 | `index.html`, `app.js`, `style.css` | The app (bundled) |
 | `sw.js` | Offline support and the Android share-menu receiver |
+| `ai-engine.js`, `ai-worker.js`, `ai-libs/` | Tabby AI: the on-device AI engine ([WebLLM](https://github.com/mlc-ai/web-llm)) and the models' WebGPU code. Loaded only after you turn Tabby AI on |
 | `manifest.webmanifest`, `icons/` | Home-screen install, share target, Tabby icons |
 | `privacy.html` | Privacy policy |
 | `docs/` | Images for this page and the [full extension guide](docs/EXTENSION.md) |
