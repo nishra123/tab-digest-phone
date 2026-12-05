@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tab Digest</title>
+  <meta name="description" content="Share your phone's tabs here and see what's in them, sorted, in one list." />
+  <meta name="theme-color" content="#5a46e0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon192.png" />
+  <link rel="apple-touch-icon" href="icons/icon192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon192.png" alt="" width="30" height="30" />
+    <h1>Tab Digest</h1>
+  </header>
+
+  <main>
+    <p id="summary" class="summary"></p>
+
+    <form id="addForm" class="add">
+      <textarea id="paste" rows="3" placeholder="Paste links here (one or many)…" aria-label="Links to add"></textarea>
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+
+    <div id="lists"></div>
+
+    <section id="empty" class="empty">
+      <h2>Get your phone's tabs in here</h2>
+      <div class="howtabs">
+        <button class="on" data-how="android">Android (Chrome, Edge)</button>
+        <button data-how="ios">iPhone (Safari)</button>
+      </div>
+      <div id="how-android" class="how">
+        <ol>
+          <li>Add this app to your home screen: browser menu <b>⋮</b> → <b>Add to Home screen</b> → <b>Install</b>. You only do this once.</li>
+          <li>Open your tabs (the square with a number), tap <b>⋮</b> → <b>Select tabs</b>, and pick them all.</li>
+          <li>Tap <b>Share</b> → <b>Tab Digest</b>. They appear here, sorted, and you can close them in the browser.</li>
+        </ol>
+        <p class="muted">For one page: <b>⋮</b> → <b>Share</b> → <b>Tab Digest</b>.</p>
+      </div>
+      <div id="how-ios" class="how" hidden>
+        <ol>
+          <li>In Safari, open the tabs view and tap the tab-group name at the bottom → <b>New Tab Group with N Tabs</b>.</li>
+          <li>Touch and hold that group → <b>Copy Links</b>.</li>
+          <li>Come back here, paste into the box above, and tap <b>Add</b>.</li>
+        </ol>
+        <p class="muted">To keep this app handy: Share → <b>Add to Home Screen</b>.</p>
+      </div>
+    </section>
+
+    <div id="tools" class="tools" hidden>
+      <button id="copy" class="btn">Copy as list</button>
+      <button id="clear" class="btn danger">Clear all</button>
+    </div>
+
+    <p class="privacy">Your list stays on this phone. Nothing is sent anywhere.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
