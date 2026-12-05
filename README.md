@@ -13,7 +13,8 @@
 <p align="center">
   <a href="https://nishra123.github.io/tab-digest-phone/"><b>Open the phone app</b></a> ·
   <a href="#desktop-browser-extension"><b>Get the browser extension</b></a> ·
-  <a href="#android-app-google-play"><b>Android app</b></a>
+  <a href="#android-app-google-play"><b>Android app</b></a> ·
+  <a href="https://github.com/nishra123/tab-digest-phone/releases/latest"><b>Downloads</b></a>
 </p>
 
 ---
@@ -65,17 +66,19 @@ Tab Digest reads every open tab and puts everything important on one page:
 
 ### Works in every desktop browser
 
-| Browser | Package |
+Download it from the [latest release](https://github.com/nishra123/tab-digest-phone/releases/latest). The release notes explain how to install each one.
+
+| Browser | Download |
 |---|---|
-| Chrome, Edge, Brave, Opera, Vivaldi, Arc | `tab-digest-<version>-chromium.zip` |
-| Firefox (desktop and Android) | `tab-digest-<version>-firefox.zip` |
+| Chrome, Edge, Brave, Opera, Vivaldi, Arc | `tab-digest-<version>-chrome-edge-brave-opera.zip` |
+| Firefox | `tab-digest-<version>-firefox.zip` |
 | Safari (Mac) | `tab-digest-<version>-safari.zip`, converted in Xcode |
 
 Shortcut: **Alt+Shift+D** opens Tab Digest.
 
 ## Android app (Google Play)
 
-The Android app is the phone app packaged for Google Play as a Trusted Web Activity: it opens full screen, appears in the share menu, and updates whenever the web app does. Package name `io.github.nishra123.tabdigest`.
+The Android app is the phone app packaged for Google Play as a Trusted Web Activity: it opens full screen, appears in the share menu, and updates whenever the web app does. Package name `io.github.nishra123.tabdigest`. Coming to Google Play soon; until then, a test build (`tab-digest-<version>-android.apk`) is in the [latest release](https://github.com/nishra123/tab-digest-phone/releases/latest).
 
 ## Privacy
 
