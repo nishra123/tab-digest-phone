@@ -29,11 +29,15 @@
     <form id="unlockForm" class="lock-card">
       <div id="lockCat" class="lock-cat"></div>
       <h1>Welcome back!</h1>
-      <p>Your tabs are locked. Enter your passcode.</p>
-      <input id="unlockCode" type="password" autocomplete="current-password" aria-label="Passcode" required />
+      <p id="lockLine">Your tabs are locked.</p>
+      <button class="btn primary wide" id="bioUnlock" type="button" hidden></button>
+      <p id="orPass" class="or" hidden>or use your passcode</p>
+      <div id="passUnlock" class="pass-unlock">
+        <input id="unlockCode" type="password" autocomplete="current-password" aria-label="Passcode" />
+        <button class="btn primary wide" id="unlockBtn" type="submit">Unlock</button>
+      </div>
       <p id="unlockMsg" class="lock-msg" role="alert"></p>
-      <button class="btn primary wide" id="unlockBtn" type="submit">Unlock</button>
-      <button class="link-btn danger" id="forgot" type="button">Forgot it? Erase and start over</button>
+      <button class="link-btn danger" id="forgot" type="button">Can't get in? Erase and start over</button>
     </form>
   </div>
 
@@ -136,19 +140,27 @@
         <li id="lockFact"></li>
       </ul>
 
-      <div id="lockOff" class="group">
-        <h3>Lock with a passcode</h3>
-        <p class="hint">Your saved tabs get encrypted on this phone. Use 6 or more digits or letters: longer is safer.</p>
-        <input id="newCode" type="password" autocomplete="new-password" placeholder="New passcode" aria-label="New passcode" />
-        <input id="newCode2" type="password" autocomplete="new-password" placeholder="Type it again" aria-label="Type the passcode again" />
+      <div class="group">
+        <h3>Lock the app</h3>
+        <p class="hint" id="lockHint"></p>
+        <div class="method">
+          <span class="m-ic" id="bioIcon"></span>
+          <div class="m-text"><b>Fingerprint or face</b><small id="bioState"></small></div>
+          <button class="btn soft small" type="button" id="bioBtn"></button>
+        </div>
+        <div class="method">
+          <span class="m-ic" id="passIcon"></span>
+          <div class="m-text"><b>Passcode</b><small id="passState"></small></div>
+          <button class="btn soft small" type="button" id="passBtn"></button>
+        </div>
+        <div id="passForm" class="pass-form" hidden>
+          <input id="newCode" type="password" autocomplete="new-password" placeholder="New passcode (6 or more)" aria-label="New passcode" />
+          <input id="newCode2" type="password" autocomplete="new-password" placeholder="Type it again" aria-label="Type the passcode again" />
+          <button class="btn primary wide" type="button" id="setPass">Save passcode</button>
+        </div>
         <p id="setMsg" class="lock-msg" role="alert"></p>
-        <button class="btn primary wide" type="button" id="setLock">Turn on lock</button>
-      </div>
-      <div id="lockOn" class="group" hidden>
-        <h3>Passcode lock is on</h3>
-        <p class="hint">Tab Digest locks itself when you leave it for a minute.</p>
-        <div class="btn-row">
-          <button class="btn soft" type="button" id="lockNow">Lock now</button>
+        <div class="btn-row" id="lockOnRow" hidden>
+          <button class="btn soft" type="button" id="lockNow"></button>
           <button class="btn soft" type="button" id="lockOffBtn">Turn off lock</button>
         </div>
       </div>
