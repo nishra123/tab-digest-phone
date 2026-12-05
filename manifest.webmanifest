@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "Tab Digest",
   "short_name": "Tab Digest",
   "description": "Share your phone's tabs here and see what's in them, sorted, in one list.",
@@ -15,6 +15,7 @@
   "share_target": {
     "action": "./",
     "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
     "params": { "title": "title", "text": "text", "url": "url" }
   }
 }
