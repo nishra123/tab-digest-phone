@@ -1,4 +1,5 @@
 ﻿{
+  "id": "./",
   "name": "Tab Digest",
   "short_name": "Tab Digest",
   "description": "Share your phone's tabs here and see what's in them, sorted, in one list.",
@@ -13,9 +14,9 @@
     { "src": "icons/maskable512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "share_target": {
-    "action": "./",
-    "method": "GET",
-    "enctype": "application/x-www-form-urlencoded",
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": { "title": "title", "text": "text", "url": "url" }
   }
 }

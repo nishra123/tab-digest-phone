@@ -41,3 +41,6 @@ ul { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 
 .privacy { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 90vw; }
 [hidden] { display: none !important; }
+.install { margin: 4px 0 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.install .btn { display: block; margin-top: 8px; }
+.install.ok { background: color-mix(in srgb, #16a34a 10%, transparent); border-color: color-mix(in srgb, #16a34a 35%, transparent); }

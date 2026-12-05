@@ -1,21 +1,39 @@
-// Offline support: keep the app's own files cached. Shared links never go through here.
-const CACHE = "tab-digest-web-v1";
+// Offline support, and the receiving end of the Android share menu.
+// Shares arrive as a POST to ./share (any number of tabs, no address-length limit). The worker
+// keeps them in a local "inbox" cache and sends the app to ./?shared=1, which picks them up.
+const CACHE = "tab-digest-web-v2";
+const INBOX = "tab-digest-share-inbox";
 const FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== INBOX).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+
+async function receiveShare(request) {
+  try {
+    const form = await request.formData();
+    const item = { title: form.get("title") || "", text: form.get("text") || "", url: form.get("url") || "", at: Date.now() };
+    const inbox = await caches.open(INBOX);
+    await inbox.put(new Request(`${self.registration.scope}inbox/${Date.now()}-${Math.random().toString(36).slice(2)}`), new Response(JSON.stringify(item), { headers: { "content-type": "application/json" } }));
+  } catch (err) {
+    console.error("share failed", err);
+  }
+  return Response.redirect(`${self.registration.scope}?shared=1`, 303);
+}
+
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // The share target opens "./?text=…": serve the cached page for any query string.
+  if (url.origin !== location.origin) return;
+  if (e.request.method === "POST" && url.pathname.endsWith("/share")) { e.respondWith(receiveShare(e.request)); return; }
+  if (e.request.method !== "GET") return;
+  // Network first, cached copy when offline. Any query string gets the cached page.
   e.respondWith(
     fetch(e.request).then((res) => {
-      const copy = res.clone();
-      if (res.ok && !url.search) caches.open(CACHE).then((c) => c.put(e.request, copy));
+      if (res.ok && !url.search) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+      if (!res.ok && e.request.mode === "navigate") return caches.match("index.html").then((r) => r || res);
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match("index.html")))
   );
