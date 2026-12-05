@@ -1,9 +1,9 @@
 // Offline support, and the receiving end of the Android share menu.
 // Shares arrive as a POST to ./share (any number of tabs, no address-length limit). The worker
 // keeps them in a local "inbox" cache and sends the app to ./?shared=1, which picks them up.
-const CACHE = "tab-digest-web-v2";
+const CACHE = "tab-digest-web-v4";
 const INBOX = "tab-digest-share-inbox";
-const FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png"];
+const FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

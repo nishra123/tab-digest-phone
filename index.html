@@ -4,63 +4,86 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Tab Digest</title>
-  <meta name="description" content="Share your phone's tabs here and see what's in them, sorted, in one list." />
-  <meta name="theme-color" content="#5a46e0" />
+  <meta name="description" content="Share your phone's tabs with Tabby and see them sorted: jobs, shopping, news, sports, entertainment and more." />
+  <meta name="theme-color" content="#FFF7EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1F1813" media="(prefers-color-scheme: dark)" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icons/icon192.png" />
-  <link rel="apple-touch-icon" href="icons/icon192.png" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Tab Digest" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <img src="icons/icon192.png" alt="" width="30" height="30" />
-    <h1>Tab Digest</h1>
+  <header class="top">
+    <div class="brand"><span id="brandCat" class="brand-cat"></span><span>Tab Digest</span></div>
+    <button id="installBtn" class="pill install-pill" hidden></button>
   </header>
 
   <main>
-    <p id="install" class="install" hidden></p>
-    <p id="summary" class="summary"></p>
-
-    <form id="addForm" class="add">
-      <textarea id="paste" rows="3" placeholder="Paste links here (one or many)…" aria-label="Links to add"></textarea>
-      <button class="btn primary" type="submit">Add</button>
-    </form>
-
+    <section id="hero" class="hero"></section>
+    <nav id="chips" class="chips" aria-label="Topics"></nav>
     <div id="lists"></div>
-
-    <section id="empty" class="empty">
-      <h2>Get your phone's tabs in here</h2>
-      <div class="howtabs">
-        <button class="on" data-how="android">Android (Chrome, Edge)</button>
-        <button data-how="ios">iPhone (Safari)</button>
-      </div>
-      <div id="how-android" class="how">
-        <ol>
-          <li>Install this app once, in <b>Chrome</b>: menu <b>⋮</b> → <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).</li>
-          <li>Open your tabs (the square with a number), tap <b>⋮</b> → <b>Select tabs</b>, and pick them.</li>
-          <li>Tap <b>Share</b>. If <b>Tab Digest</b> isn't in the first row, scroll the row or tap <b>More</b>.</li>
-        </ol>
-        <p class="muted">Not in the share menu? In the share menu tap <b>Copy</b>, come back here, paste into the box and tap <b>Add</b>. That works in every browser.</p>
-      </div>
-      <div id="how-ios" class="how" hidden>
-        <ol>
-          <li>In Safari, open the tabs view and tap the tab-group name at the bottom → <b>New Tab Group with N Tabs</b>.</li>
-          <li>Touch and hold that group → <b>Copy Links</b>.</li>
-          <li>Come back here, paste into the box above, and tap <b>Add</b>.</li>
-        </ol>
-        <p class="muted">To keep this app handy: Share → <b>Add to Home Screen</b>.</p>
-      </div>
-    </section>
-
-    <div id="tools" class="tools" hidden>
-      <button id="copy" class="btn">Copy as list</button>
-      <button id="clear" class="btn danger">Clear all</button>
-    </div>
-
+    <footer id="foot" class="foot" hidden>
+      <button id="copy" class="link-btn"></button>
+      <button id="clear" class="link-btn danger"></button>
+    </footer>
     <p class="privacy">Your list stays on this phone. Nothing is sent anywhere.</p>
   </main>
 
-  <div id="toast" class="toast" role="status" hidden></div>
+  <button id="fab" class="fab"></button>
+
+  <dialog id="addSheet" class="sheet" aria-labelledby="addTitle">
+    <form method="dialog" class="sheet-body" id="addForm">
+      <div class="sheet-grip"></div>
+      <h2 id="addTitle">Add your tabs</h2>
+      <div class="seg" role="tablist">
+        <button type="button" class="on" data-how="android">Android</button>
+        <button type="button" data-how="ios">iPhone</button>
+        <button type="button" data-how="paste">Paste links</button>
+      </div>
+      <ol id="how-android" class="how">
+        <li>Open your tabs: the square with a number in Chrome.</li>
+        <li>Tap <b>⋮</b> → <b>Select tabs</b>, and pick the ones you want.</li>
+        <li>Tap <b>Share</b> → <b>Tab Digest</b>. Not there? Scroll the row or tap <b>More</b>. You need the app installed first.</li>
+      </ol>
+      <ol id="how-ios" class="how" hidden>
+        <li>In Safari, open the tabs view and tap the group name at the bottom → <b>New Tab Group with N Tabs</b>.</li>
+        <li>Touch and hold that group → <b>Copy Links</b>.</li>
+        <li>Come back here, tap <b>Paste links</b>, and paste.</li>
+      </ol>
+      <div id="how-paste" class="how" hidden>
+        <textarea id="paste" rows="5" placeholder="Paste one or many links…" aria-label="Links to add"></textarea>
+        <button class="btn primary wide" id="addBtn" type="submit" value="add">Add to my list</button>
+      </div>
+      <button class="btn ghost wide" value="close">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="installSheet" class="sheet" aria-labelledby="installTitle">
+    <form method="dialog" class="sheet-body">
+      <div class="sheet-grip"></div>
+      <div class="install-cat" id="installCat"></div>
+      <h2 id="installTitle">Put Tab Digest on your home screen</h2>
+      <ol id="install-android" class="how">
+        <li>Open this page in <b>Chrome</b>.</li>
+        <li>Tap <b>⋮</b> → <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).</li>
+        <li>Now <b>Tab Digest</b> shows up when you share tabs.</li>
+      </ol>
+      <ol id="install-ios" class="how" hidden>
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li>
+        <li>Open Tab Digest from your home screen to paste your tabs.</li>
+      </ol>
+      <ol id="install-desktop" class="how" hidden>
+        <li>Open this page on your phone: <b id="siteAddr"></b></li>
+        <li>Or install it here: the install icon at the right of the address bar.</li>
+      </ol>
+      <button class="btn primary wide" value="close">Got it</button>
+    </form>
+  </dialog>
+
+  <div id="snack" class="snack" role="status" hidden><span id="snackText"></span><button id="undo" class="snack-btn">Undo</button></div>
+
   <script src="app.js"></script>
 </body>
 </html>
