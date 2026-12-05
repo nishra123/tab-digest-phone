@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <title>Tab Digest</title>
-  <meta name="description" content="Share your phone's tabs with Tabby and see them sorted: jobs, shopping, news, sports, entertainment and more." />
+  <meta name="description" content="Share your phone's tabs with Tabby and see them sorted: jobs, shopping, news, sports, movies, games and more." />
   <meta name="theme-color" content="#FFF7EC" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1F1813" media="(prefers-color-scheme: dark)" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -14,20 +16,62 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- greeting when the app opens -->
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <div class="splash-glow"></div>
+    <div id="splashCat" class="splash-cat"></div>
+    <h1 id="splashHello" class="splash-hello"></h1>
+    <p id="splashLine" class="splash-line"></p>
+  </div>
+
+  <!-- passcode screen (only when the lock is on) -->
+  <div id="lock" class="lockscreen" hidden>
+    <form id="unlockForm" class="lock-card">
+      <div id="lockCat" class="lock-cat"></div>
+      <h1>Welcome back!</h1>
+      <p>Your tabs are locked. Enter your passcode.</p>
+      <input id="unlockCode" type="password" autocomplete="current-password" aria-label="Passcode" required />
+      <p id="unlockMsg" class="lock-msg" role="alert"></p>
+      <button class="btn primary wide" id="unlockBtn" type="submit">Unlock</button>
+      <button class="link-btn danger" id="forgot" type="button">Forgot it? Erase and start over</button>
+    </form>
+  </div>
+
   <header class="top">
     <div class="brand"><span id="brandCat" class="brand-cat"></span><span>Tab Digest</span></div>
-    <button id="installBtn" class="pill install-pill" hidden></button>
+    <div class="top-actions">
+      <button id="privacyBtn" class="icon-btn" aria-label="Privacy and lock"></button>
+      <button id="installBtn" class="pill install-pill" hidden></button>
+    </div>
   </header>
 
   <main>
-    <section id="hero" class="hero"></section>
-    <nav id="chips" class="chips" aria-label="Topics"></nav>
-    <div id="lists"></div>
-    <footer id="foot" class="foot" hidden>
-      <button id="copy" class="link-btn"></button>
-      <button id="clear" class="link-btn danger"></button>
-    </footer>
-    <p class="privacy">Your list stays on this phone. Nothing is sent anywhere.</p>
+    <nav class="views" aria-label="Views">
+      <button id="viewSort" class="on" data-view="sort"></button>
+      <button id="viewSaved" data-view="saved"></button>
+    </nav>
+
+    <div id="sortView">
+      <div id="hero"></div>
+      <nav id="chips" class="chips" aria-label="Topics"></nav>
+      <div id="lists"></div>
+      <footer id="foot" class="foot" hidden>
+        <button id="copy" class="link-btn"></button>
+        <button id="clear" class="link-btn danger"></button>
+      </footer>
+    </div>
+
+    <div id="savedView" hidden>
+      <div class="saved-head">
+        <h1>Saved tabs</h1>
+        <p>Every tab you add stays here with its date, even after you close it in your browser or tick it done.</p>
+        <label class="search"><span id="searchIcon"></span><input id="savedSearch" type="search" placeholder="Search saved tabs" aria-label="Search saved tabs" autocomplete="off" /></label>
+      </div>
+      <nav id="savedChips" class="chips" aria-label="Saved topics"></nav>
+      <div id="savedList"></div>
+    </div>
+
+    <p class="privacy" id="privacyLine"></p>
   </main>
 
   <button id="fab" class="fab"></button>
@@ -79,6 +123,46 @@
         <li>Or install it here: the install icon at the right of the address bar.</li>
       </ol>
       <button class="btn primary wide" value="close">Got it</button>
+    </form>
+  </dialog>
+
+  <dialog id="privacySheet" class="sheet" aria-labelledby="privacyTitle">
+    <form method="dialog" class="sheet-body" id="privacyForm">
+      <div class="sheet-grip"></div>
+      <h2 id="privacyTitle">Privacy &amp; lock</h2>
+      <ul class="facts">
+        <li><b>Stays on this phone.</b> No account, no servers, no trackers. Tabby never sends your tabs anywhere.</li>
+        <li><b>Locked down.</b> The app only runs its own code, and sites you open can't see where you came from.</li>
+        <li id="lockFact"></li>
+      </ul>
+
+      <div id="lockOff" class="group">
+        <h3>Lock with a passcode</h3>
+        <p class="hint">Your saved tabs get encrypted on this phone. Use 6 or more digits or letters: longer is safer.</p>
+        <input id="newCode" type="password" autocomplete="new-password" placeholder="New passcode" aria-label="New passcode" />
+        <input id="newCode2" type="password" autocomplete="new-password" placeholder="Type it again" aria-label="Type the passcode again" />
+        <p id="setMsg" class="lock-msg" role="alert"></p>
+        <button class="btn primary wide" type="button" id="setLock">Turn on lock</button>
+      </div>
+      <div id="lockOn" class="group" hidden>
+        <h3>Passcode lock is on</h3>
+        <p class="hint">Tab Digest locks itself when you leave it for a minute.</p>
+        <div class="btn-row">
+          <button class="btn soft" type="button" id="lockNow">Lock now</button>
+          <button class="btn soft" type="button" id="lockOffBtn">Turn off lock</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Backup</h3>
+        <p class="hint">Keep a copy of your saved tabs, or move them to a new phone. Anyone who has the file can read it.</p>
+        <div class="btn-row">
+          <button class="btn soft" type="button" id="backup"></button>
+          <label class="btn soft" id="restoreLabel"><input id="restore" type="file" accept="application/json,.json" hidden /></label>
+        </div>
+      </div>
+      <button class="link-btn danger center" type="button" id="eraseAll">Erase everything on this phone</button>
+      <button class="btn ghost wide" value="close">Close</button>
     </form>
   </dialog>
 

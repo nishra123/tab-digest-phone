@@ -1,7 +1,7 @@
 // Offline support, and the receiving end of the Android share menu.
 // Shares arrive as a POST to ./share (any number of tabs, no address-length limit). The worker
 // keeps them in a local "inbox" cache and sends the app to ./?shared=1, which picks them up.
-const CACHE = "tab-digest-web-v4";
+const CACHE = "tab-digest-web-v5";
 const INBOX = "tab-digest-share-inbox";
 const FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png", "icons/apple-touch-icon.png"];
 
@@ -15,7 +15,8 @@ self.addEventListener("activate", (e) => {
 async function receiveShare(request) {
   try {
     const form = await request.formData();
-    const item = { title: form.get("title") || "", text: form.get("text") || "", url: form.get("url") || "", at: Date.now() };
+    const str = (k) => String(form.get(k) || "").slice(0, 2000000); // plain text only, capped
+    const item = { title: str("title").slice(0, 500), text: str("text"), url: str("url").slice(0, 4096), at: Date.now() };
     const inbox = await caches.open(INBOX);
     await inbox.put(new Request(`${self.registration.scope}inbox/${Date.now()}-${Math.random().toString(36).slice(2)}`), new Response(JSON.stringify(item), { headers: { "content-type": "application/json" } }));
   } catch (err) {
