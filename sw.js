@@ -4,7 +4,7 @@
 // Pages are served "cross-origin isolated" (the two headers below) so the AI can use several processor cores.
 // Shares arrive as a POST to ./share (any number of tabs, no address-length limit). The worker
 // keeps them in a local "inbox" cache and sends the app to ./?shared=1, which picks them up.
-const CACHE = "tab-digest-web-v12";
+const CACHE = "tab-digest-web-v13";
 const INBOX = "tab-digest-share-inbox";
 const FILES = ["./", "index.html", "app.js", "theme.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png", "icons/apple-touch-icon.png"];
 

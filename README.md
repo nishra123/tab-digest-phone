@@ -89,11 +89,11 @@ Tabby AI is optional. When you turn it on, Tab Digest checks your phone or compu
 | Tabby AI Plus | 2.5 GB | Computers with a good graphics card. Best quality, but slower |
 | Tabby AI Mini | 491 MB | Smaller devices. Only helps with tabs Tabby can't place at all |
 
-The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on any modern phone or computer browser (Chrome, Edge, Samsung Internet, Safari, Firefox): on the graphics chip when the browser allows it, otherwise on the processor. Your tabs and pages are never uploaded. Under the hood: [wllama](https://github.com/ngxson/wllama) (llama.cpp in WebAssembly, MIT licence) running open models from the Qwen team at Alibaba Cloud: Qwen2.5-0.5B and 1.5B Instruct, and Qwen3-4B for Plus. Everything Tabby AI uses is under the Apache 2.0 or MIT licence, both of which allow commercial use; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on any modern phone or computer browser (Chrome, Edge, Samsung Internet, Safari, Firefox): on a strong graphics chip (NVIDIA, AMD, Apple) when the browser allows it, otherwise on the processor (which beats a laptop's built-in graphics chip). Your tabs and pages are never uploaded. Under the hood: [wllama](https://github.com/ngxson/wllama) (llama.cpp in WebAssembly, MIT licence) running open models from the Qwen team at Alibaba Cloud: Qwen2.5-0.5B and 1.5B Instruct, and Qwen3-4B for Plus. Everything Tabby AI uses is under the Apache 2.0 or MIT licence, both of which allow commercial use; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 - **Smarter sorting:** the built-in rules handle the obvious cases (a job page, a shop, a known site), and the AI decides the rest, such as a movie review on a blog or a game guide on a site it doesn't know. Tabs moved by the AI show a small 🐾.
 - **Summaries:** on the phone, a short line about each thing you're up to, written from your tab titles. In the extension, full notes for every page: why you opened it, a summary and the key facts.
-- **Speed:** on a laptop's processor (no graphics chip), the very first run spends about 30 seconds reading Tabby's instructions; Tabby then remembers them, so after that sorting takes 1 to 2 seconds a tab and a summary 10 to 20 seconds. Phones are slower. It works in the background while you carry on.
+- **Speed:** on a laptop's processor, sorting takes about a second a tab and a summary 10 to 25 seconds (the first summary ever takes a little longer while Tabby learns its instructions; it remembers them after that). In our test, 99 tabs (82 of which needed the AI) were sorted and summed up in about 2 minutes, against nearly 4 in 1.8.0. Tabs move to their topics as they're sorted, the summary appears line by line, and each tab is only ever sorted once. Phones are slower. It all happens on your device: nothing is sent anywhere.
 
 ## Android app (Google Play)
 
@@ -107,19 +107,20 @@ The Android app is the phone app packaged for Google Play as a Trusted Web Activ
 - Tabby AI runs on your own device. Turning it on downloads the model from Hugging Face; nothing of yours is uploaded.
 - The extension sends page text to an AI service only if you choose Claude and click **Summarize with AI**.
 
-## What's in this repository
+## For developers
 
-This repository is the published Tab Digest phone app, served by GitHub Pages at https://nishra123.github.io/tab-digest-phone/.
+```powershell
+npm install
+npm run build      # extension → dist/, phone app → dist-web/
+npm run package    # store zips for every browser → packages/
+```
 
-| Path | What it is |
+| Folder | What's inside |
 |---|---|
-| `index.html`, `app.js`, `style.css` | The app (bundled) |
-| `theme.js` | Light or dark mode, applied before the page draws |
-| `sw.js` | Offline support and the Android share-menu receiver |
-| `ai-engine.js`, `ai-libs/` | Tabby AI: the on-device AI engine ([wllama](https://github.com/ngxson/wllama), llama.cpp in WebAssembly). Loaded only after you turn Tabby AI on |
-| `manifest.webmanifest`, `icons/` | Home-screen install, share target, Tabby icons |
-| `privacy.html` | Privacy policy |
-| `THIRD_PARTY_NOTICES.md` | Credits and licences for the open-source parts of Tabby AI (all Apache 2.0) |
+| `web/` | Phone app: `app.js`, `categorize.js` (topics), `mascot.js` (Tabby), `vault.js` (encryption and lock), `ai-device.js` / `ai-engine.js` (Tabby AI), service worker |
+| `src/` | Browser extension: dashboard, page reader, instant notes, AI engines |
+| `android/` | Google Play app (Trusted Web Activity project) |
+| `store/` | Store listings, screenshots, promo art, privacy policy |
 | `docs/` | Images for this page and the [full extension guide](docs/EXTENSION.md) |
 
-Found a problem or have an idea? [Open an issue](https://github.com/nishra123/tab-digest-phone/issues).
+Build details for store reviewers are in [BUILD.md](BUILD.md).
