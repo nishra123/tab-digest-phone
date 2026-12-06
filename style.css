@@ -280,3 +280,12 @@ body.is-locked { overflow: hidden; }
 .ai-rec { display: flex; gap: 8px; align-items: flex-start; background: color-mix(in srgb, var(--primary) 10%, var(--card)); border-radius: 12px; padding: 10px 12px; margin: 8px 0 14px; font-size: 14.5px; color: var(--ink); }
 .ai-rec .ic { flex: none; width: 18px; height: 18px; color: var(--primary); margin-top: 1px; }
 .theme-btn .ic { width: 19px; height: 19px; }
+
+/* Tabby AI: things left to do, at the top of the summary */
+.ai-todo { background: color-mix(in srgb, var(--primary) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.ai-card p.ai-todo-head { display: flex; align-items: center; gap: 6px; color: var(--primary); margin: 0 0 6px; }
+.ai-todo-head b { color: var(--ink); font-size: 14.5px; }
+.ai-todo ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.ai-todo li { font-size: 14.5px; color: var(--ink); }
+.ai-todo li::marker { color: var(--primary); font-weight: 700; }
+.ai-todo a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--primary) 50%, transparent); text-underline-offset: 3px; }
