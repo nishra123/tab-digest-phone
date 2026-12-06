@@ -1,5 +1,6 @@
 body { margin: 0; background: #FFF7EC; color: #2B2118; font: 16px/1.6 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Display", system-ui, sans-serif; }
 main { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; }
 h1 { font-size: 28px; line-height: 1.2; } h2 { font-size: 19px; margin-top: 28px; }
-a { color: #D9572A; } li { margin: 4px 0; }
-@media (prefers-color-scheme: dark) { body { background: #1F1813; color: #FBEFE3; } a { color: #FF9C72; } }
+a { color: #B8410F; } li { margin: 4px 0; }
+:root[data-theme="dark"] body { background: #17120E; color: #FBEFE3; } :root[data-theme="dark"] a { color: #FF9C72; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #17120E; color: #FBEFE3; } :root:not([data-theme="light"]) a { color: #FF9C72; } }

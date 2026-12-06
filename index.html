@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Tab Digest" />
   <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
   <!-- greeting when the app opens -->
@@ -44,7 +45,7 @@
   <header class="top">
     <div class="brand"><span id="brandCat" class="brand-cat"></span><span>Tab Digest</span></div>
     <div class="top-actions">
-      <button id="aiBtn" class="icon-btn ai-btn" aria-label="Tabby AI"></button>
+      <button id="themeBtn" class="icon-btn theme-btn" type="button"></button>
       <button id="privacyBtn" class="icon-btn" aria-label="Privacy and lock"></button>
       <button id="installBtn" class="pill install-pill" hidden></button>
     </div>
@@ -58,6 +59,10 @@
 
     <div id="sortView">
       <div id="hero"></div>
+      <div id="sumBar" class="sum-bar" hidden>
+        <button id="instantBtn" class="btn soft" type="button" data-act="sumInstant"></button>
+        <button id="aiSumBtn" class="btn primary" type="button" data-act="aiSummarize"></button>
+      </div>
       <section id="aiCard" class="ai-card" hidden aria-live="polite"></section>
       <nav id="chips" class="chips" aria-label="Topics"></nav>
       <div id="lists"></div>

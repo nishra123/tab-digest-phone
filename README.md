@@ -36,7 +36,9 @@ Tabby is a small orange cat who keeps your tabs in order. The three stripes on T
 
 - **Share all your tabs at once.** On Android, select your tabs in Chrome or Edge and tap **Share → Tab Digest**. It handles 100+ tabs in one go. On iPhone, copy a Safari tab group's links and paste them in.
 - **Sorted into 20 topics, even without AI.** Jobs, shopping, news, sports, movies & TV, music, games, tech, money, travel, food, health, learning, cars & bikes, fashion, home and more. Searches are read too: "csk vs rcb" goes to Sports, "gta 6 release date" to Games, "arijit singh new song" to Music.
-- **Tabby AI, free and on your phone (optional).** Tap ✨ and Tabby suggests the right AI model for your device, downloads it once with your OK, and then sorts the tabs the rules aren't sure about and sums up what you're up to ("Hunting for data analyst roles in Bangalore"). It runs on the phone's own graphics chip, so your tabs never leave it. See [Tabby AI](#tabby-ai-free-ai-on-your-device).
+- **Dark mode.** Tap the moon (phone) or ☾ (extension) to switch; until you do, Tab Digest follows your device. Both themes keep text at WCAG AA contrast or better.
+- **Two ways to sum up your tabs.** **⚡ Instant summary** works straight away with no AI: a headline and a line per topic. **🐾 Summarize with AI** uses Tabby AI.
+- **Tabby AI, free and on your phone (optional).** Tap **Summarize with AI** the first time and Tabby checks your device and suggests the right AI model for your device, downloads it once with your OK, and then sorts the tabs the rules aren't sure about and sums up what you're up to ("Hunting for data analyst roles in Bangalore"). It runs on the phone's own graphics chip, so your tabs never leave it. See [Tabby AI](#tabby-ai-free-ai-on-your-device).
 - **Clear titles, even from a bare link.** Job pages become "Job at Acme Robotics", searches show what you searched for, and checkouts become "Finish your checkout on amazon.in".
 - **Tick it done, or undo.** ✓ removes a tab from your list. Changed your mind? Tap **Undo**.
 - **Saved tabs, with dates.** Every tab you add stays in **Saved**, grouped by day ("Today", "Yesterday", "Wednesday, 2 Dec"), even after you close it in your browser. You can search it, filter it by topic, or put a tab back. Back it up to a file or move it to a new phone.
@@ -84,12 +86,12 @@ Tabby AI is optional. When you turn it on, Tab Digest checks your phone or compu
 | Model | Download | Best for |
 |---|---|---|
 | Tabby AI | 870 MB | Most phones and computers. Sorts about 9 in 10 tabs right in our tests and writes good summaries |
-| Tabby AI Plus | 1.7 GB | Computers with a good graphics card. Best quality |
+| Tabby AI Plus | 2.3 GB | Computers with a good graphics card. Best quality, but slower |
 | Tabby AI Mini | 280 MB | Smaller devices. Only helps with tabs Tabby can't place at all |
 
-The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on your device's graphics chip through WebGPU (Chrome or Edge on Android, Windows, Mac and ChromeOS; Safari 26; Firefox on Windows). Your tabs and pages are never uploaded. Under the hood: [WebLLM](https://github.com/mlc-ai/web-llm) running Qwen2.5 Instruct models (Apache 2.0).
+The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on your device's graphics chip through WebGPU (Chrome or Edge on Android, Windows, Mac and ChromeOS; Safari 26; Firefox on Windows). Your tabs and pages are never uploaded. Under the hood: [WebLLM](https://github.com/mlc-ai/web-llm) running open models from the Qwen team at Alibaba Cloud: Qwen2.5-0.5B and 1.5B Instruct, and Qwen3-4B for Plus. Everything Tabby AI uses is under the Apache 2.0 licence, which allows commercial use; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-- **Smarter sorting:** the built-in rules handle the obvious cases (a job page, a shop, a known site), and the AI decides the rest, such as a movie review on a blog or a game guide on a site it doesn't know. Tabs moved by the AI show a small ✨.
+- **Smarter sorting:** the built-in rules handle the obvious cases (a job page, a shop, a known site), and the AI decides the rest, such as a movie review on a blog or a game guide on a site it doesn't know. Tabs moved by the AI show a small 🐾.
 - **Summaries:** on the phone, a short line about each thing you're up to, written from your tab titles. In the extension, full notes for every page: why you opened it, a summary and the key facts.
 - **Speed:** depends on the graphics chip. On an older laptop with built-in Intel graphics, sorting took about 4 seconds per tab and full page notes about a minute each; newer graphics chips are faster. It works in the background while you carry on.
 
@@ -112,10 +114,12 @@ This repository is the published Tab Digest phone app, served by GitHub Pages at
 | Path | What it is |
 |---|---|
 | `index.html`, `app.js`, `style.css` | The app (bundled) |
+| `theme.js` | Light or dark mode, applied before the page draws |
 | `sw.js` | Offline support and the Android share-menu receiver |
 | `ai-engine.js`, `ai-worker.js`, `ai-libs/` | Tabby AI: the on-device AI engine ([WebLLM](https://github.com/mlc-ai/web-llm)) and the models' WebGPU code. Loaded only after you turn Tabby AI on |
 | `manifest.webmanifest`, `icons/` | Home-screen install, share target, Tabby icons |
 | `privacy.html` | Privacy policy |
+| `THIRD_PARTY_NOTICES.md` | Credits and licences for the open-source parts of Tabby AI (all Apache 2.0) |
 | `docs/` | Images for this page and the [full extension guide](docs/EXTENSION.md) |
 
 Found a problem or have an idea? [Open an issue](https://github.com/nishra123/tab-digest-phone/issues).

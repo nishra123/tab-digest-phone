@@ -2,9 +2,9 @@
 // Tabby AI's model files live in the browser's "webllm/…" caches: never delete those here.
 // Shares arrive as a POST to ./share (any number of tabs, no address-length limit). The worker
 // keeps them in a local "inbox" cache and sends the app to ./?shared=1, which picks them up.
-const CACHE = "tab-digest-web-v8";
+const CACHE = "tab-digest-web-v10";
 const INBOX = "tab-digest-share-inbox";
-const FILES = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png", "icons/apple-touch-icon.png"];
+const FILES = ["./", "index.html", "app.js", "theme.js", "style.css", "manifest.webmanifest", "icons/icon192.png", "icons/icon512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
