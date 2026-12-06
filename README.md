@@ -85,15 +85,15 @@ Tabby AI is optional. When you turn it on, Tab Digest checks your phone or compu
 
 | Model | Download | Best for |
 |---|---|---|
-| Tabby AI | 870 MB | Most phones and computers. Sorts about 9 in 10 tabs right in our tests and writes good summaries |
-| Tabby AI Plus | 2.3 GB | Computers with a good graphics card. Best quality, but slower |
-| Tabby AI Mini | 280 MB | Smaller devices. Only helps with tabs Tabby can't place at all |
+| Tabby AI | 1.1 GB | Most phones and computers. Sorts about 9 in 10 tabs right in our tests and writes good summaries |
+| Tabby AI Plus | 2.5 GB | Computers with a good graphics card. Best quality, but slower |
+| Tabby AI Mini | 491 MB | Smaller devices. Only helps with tabs Tabby can't place at all |
 
-The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on your device's graphics chip through WebGPU (Chrome or Edge on Android, Windows, Mac and ChromeOS; Safari 26; Firefox on Windows). Your tabs and pages are never uploaded. Under the hood: [WebLLM](https://github.com/mlc-ai/web-llm) running open models from the Qwen team at Alibaba Cloud: Qwen2.5-0.5B and 1.5B Instruct, and Qwen3-4B for Plus. Everything Tabby AI uses is under the Apache 2.0 licence, which allows commercial use; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The model downloads once from Hugging Face, after you say yes, and then works offline. It runs on any modern phone or computer browser (Chrome, Edge, Samsung Internet, Safari, Firefox): on the graphics chip when the browser allows it, otherwise on the processor. Your tabs and pages are never uploaded. Under the hood: [wllama](https://github.com/ngxson/wllama) (llama.cpp in WebAssembly, MIT licence) running open models from the Qwen team at Alibaba Cloud: Qwen2.5-0.5B and 1.5B Instruct, and Qwen3-4B for Plus. Everything Tabby AI uses is under the Apache 2.0 or MIT licence, both of which allow commercial use; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 - **Smarter sorting:** the built-in rules handle the obvious cases (a job page, a shop, a known site), and the AI decides the rest, such as a movie review on a blog or a game guide on a site it doesn't know. Tabs moved by the AI show a small 🐾.
 - **Summaries:** on the phone, a short line about each thing you're up to, written from your tab titles. In the extension, full notes for every page: why you opened it, a summary and the key facts.
-- **Speed:** depends on the graphics chip. On an older laptop with built-in Intel graphics, sorting took about 4 seconds per tab and full page notes about a minute each; newer graphics chips are faster. It works in the background while you carry on.
+- **Speed:** on a laptop's processor (no graphics chip), the very first run spends about 30 seconds reading Tabby's instructions; Tabby then remembers them, so after that sorting takes 1 to 2 seconds a tab and a summary 10 to 20 seconds. Phones are slower. It works in the background while you carry on.
 
 ## Android app (Google Play)
 
@@ -116,7 +116,7 @@ This repository is the published Tab Digest phone app, served by GitHub Pages at
 | `index.html`, `app.js`, `style.css` | The app (bundled) |
 | `theme.js` | Light or dark mode, applied before the page draws |
 | `sw.js` | Offline support and the Android share-menu receiver |
-| `ai-engine.js`, `ai-worker.js`, `ai-libs/` | Tabby AI: the on-device AI engine ([WebLLM](https://github.com/mlc-ai/web-llm)) and the models' WebGPU code. Loaded only after you turn Tabby AI on |
+| `ai-engine.js`, `ai-libs/` | Tabby AI: the on-device AI engine ([wllama](https://github.com/ngxson/wllama), llama.cpp in WebAssembly). Loaded only after you turn Tabby AI on |
 | `manifest.webmanifest`, `icons/` | Home-screen install, share target, Tabby icons |
 | `privacy.html` | Privacy policy |
 | `THIRD_PARTY_NOTICES.md` | Credits and licences for the open-source parts of Tabby AI (all Apache 2.0) |
